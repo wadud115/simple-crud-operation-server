@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require("express");
 const app = express();
 
@@ -12,12 +14,11 @@ app.get('/' ,(req,res) =>{
 } )
 
 
-const uri = `mongodb+srv://simpleCrudUser:yWZk2JVJJSEzIQCo@cluster0.uye9hjt.mongodb.net/?appName=Cluster0`;
+const uri = `mongodb+srv://simpleCrudUser:${process.env.DB_PASS}@cluster0.uye9hjt.mongodb.net/?appName=Cluster0`;
 //
 
 //
 
-//mongodb+srv://simpleCrudUser:yWZk2JVJJSEzIQCo@cluster0.uye9hjt.mongodb.net/?appName=Cluster0
 
 
 const client = new MongoClient(uri, {
